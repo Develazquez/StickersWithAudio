@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "AudioStickers",
+  "version": "1.0",
+  "description": "Crea y envía stickers con audio en WhatsApp Web con biblioteca de memes, GIFs, audios virales, borrado de fondo y vista previa móvil.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://api.imgflip.com/*",
+    "https://i.imgflip.com/*",
+    "https://api.memegen.link/*",
+    "https://www.myinstants.com/*",
+    "https://api.giphy.com/*",
+    "https://*.giphy.com/*",
+    "https://tenor.googleapis.com/*",
+    "https://*.tenor.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Abrir AudioStickers",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["src/bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": [
+        "src/codec.js",
+        "src/wa-sender.js",
+        "src/utils/formatters.js",
+        "src/utils/binary.js",
+        "src/services/bridge-client.js",
+        "src/services/media-repository.js",
+        "src/ui/styles.js",
+        "src/ui/template.js",
+        "src/ui/store.js",
+        "src/ui/components/time-inputs.js",
+        "src/ui/components/audio-trimmer.js",
+        "src/ui/components/video-trimmer.js",
+        "src/ui/components/stage-editor.js",
+        "src/ui/components/sticker-publisher.js",
+        "src/ui/components/media-library.js",
+        "src/ui/studio-app.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
